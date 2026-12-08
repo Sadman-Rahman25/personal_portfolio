@@ -31,10 +31,10 @@ const CourseWork = () => {
 					{courseWorkItems.map((item, index) => (
 						<div
 							key={`${item.id}-${index}`}
-							className="flex-wrap items-center justify-between py-10 space-y-8 sm:flex sm:space-y-0"
+							className="flex-wrap items-center justify-between py-6 space-y-4 sm:flex sm:py-10 sm:space-y-0"
 						>
 							<div>
-								<h4 className="text-2xl">{item.title}</h4>
+								<h4 className="text-xl leading-snug sm:text-2xl">{item.title}</h4>
 								<p className="mt-2 text-sand">
 									{item.course} | {item.term} | {item.type}
 								</p>
@@ -44,7 +44,7 @@ const CourseWork = () => {
 							</div>
 							<button
 								onClick={() => setSelectedItem(item)}
-								className="flex items-center gap-1 cursor-pointer hover-animation"
+								className="flex w-fit items-center gap-1 cursor-pointer hover-animation max-sm:h-10 max-sm:rounded-full max-sm:border max-sm:border-white/20 max-sm:px-4 max-sm:text-sm"
 							>
 								Read More
 								<img src="assets/arrow-right.svg" className="w-5" alt="Read more" />

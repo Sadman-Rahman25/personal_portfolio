@@ -16,12 +16,12 @@ const Project = ({
   return (
     <>
       <div
-        className="flex-wrap items-center justify-between py-10 space-y-14 sm:flex sm:space-y-0"
+        className="flex-wrap items-center justify-between py-6 space-y-4 sm:flex sm:py-10 sm:space-y-0"
         onMouseEnter={() => setPreview(image)}
         onMouseLeave={() => setPreview(null)}
       >
         <div>
-          <p className="text-2xl">
+          <p className="text-xl leading-snug sm:text-2xl">
             {title}
             {liveHref && (
               <span className="ml-3 align-middle rounded-full bg-mint/15 px-2.5 py-0.5 text-xs font-medium text-mint">
@@ -37,7 +37,7 @@ const Project = ({
         </div>
         <button
           onClick={() => setIsHidden(true)}
-          className="flex items-center gap-1 cursor-pointer hover-animation"
+          className="flex w-fit items-center gap-1 cursor-pointer hover-animation max-sm:h-10 max-sm:rounded-full max-sm:border max-sm:border-white/20 max-sm:px-4 max-sm:text-sm"
         >
           Read More
           <img src="assets/arrow-right.svg" className="w-5" alt="" />

@@ -9,26 +9,24 @@ const variants = {
   visible: { opacity: 1, x: 0 },
 };
 
-const Actions = ({ className }) => {
+const cvButtonClass =
+  'inline-flex h-11 items-center justify-center rounded-full bg-sand px-6 text-sm font-semibold text-primary shadow-lg transition-colors hover:bg-[#f3c57a] md:text-base';
+
+const Actions = ({ className, stacked = false }) => {
   const { view } = useView();
   return (
-  <motion.div
-    className={`flex flex-wrap items-center gap-3 ${className}`}
-    variants={variants}
-    initial="hidden"
-    animate="visible"
-    transition={{ delay: 2 }}
-  >
-    <ViewSwitch />
-    <a
-      href={cvHrefByView[view]}
-      target="_blank"
-      rel="noreferrer"
-      className="inline-flex items-center gap-2 rounded-full bg-sand px-5 py-2 text-sm font-semibold text-primary shadow-lg transition-colors hover:bg-[#f3c57a] md:text-base"
+    <motion.div
+      className={`flex gap-3 ${stacked ? 'w-full max-w-xs flex-col items-stretch' : 'flex-wrap items-center'} ${className}`}
+      variants={variants}
+      initial="hidden"
+      animate="visible"
+      transition={{ delay: 2 }}
     >
-      Download CV
-    </a>
-  </motion.div>
+      <ViewSwitch fullWidth={stacked} />
+      <a href={cvHrefByView[view]} target="_blank" rel="noreferrer" className={cvButtonClass}>
+        Download CV
+      </a>
+    </motion.div>
   );
 };
 
@@ -72,39 +70,44 @@ const HeroText = () => {
         </div>
       </div>
       {/* Mobile View */}
-      <div className='flex flex-col space-y-6 md:hidden'>
+      <div className='relative flex flex-col items-center px-4 hero-text-shadow md:hidden'>
+        <div className='pointer-events-none absolute -inset-x-4 -top-24 -bottom-10 -z-10 bg-linear-to-b from-primary/75 via-primary/45 to-transparent' />
         <motion.p
-          className='text-4xl font-medium'
+          className='text-lg font-medium text-neutral-200'
           variants={variants}
           initial="hidden"
           animate="visible"
-          transition={{ delay: 1 }}>Hi, I&apos;m S.M. Sadman Rahman</motion.p>
-        <div className='flex flex-col items-center px-4'>
-          <motion.p
-            key={`lead-m-${view}`}
-            className='text-4xl font-black text-neutral-300'
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 0.2 }}>{copy.lead}</motion.p>
-          <motion.div
-            className='w-full text-center'
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.5 }}>
-            <FlipWords key={view} words={copy.words}
-              className="block w-full text-center font-black text-white text-4xl leading-tight" />
-          </motion.div>
-          <motion.p
-            key={`trail-m-${view}`}
-            className='text-center text-2xl font-semibold text-neutral-300'
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 0.3 }}>{copy.trail}</motion.p>
-          <Actions className='mt-6 justify-center' />
-        </div>
+          transition={{ delay: 1 }}>Hi, I&apos;m</motion.p>
+        <motion.h1
+          className='whitespace-nowrap text-[1.75rem] font-bold leading-tight min-[400px]:text-[2rem]'
+          variants={variants}
+          initial="hidden"
+          animate="visible"
+          transition={{ delay: 1 }}>S.M. Sadman Rahman</motion.h1>
+        <motion.p
+          key={`lead-m-${view}`}
+          className='mt-4 text-xl font-semibold text-neutral-300'
+          variants={variants}
+          initial="hidden"
+          animate="visible"
+          transition={{ delay: 0.2 }}>{copy.lead}</motion.p>
+        <motion.div
+          className='flex h-14 w-full items-center justify-center'
+          variants={variants}
+          initial="hidden"
+          animate="visible"
+          transition={{ delay: 1.5 }}>
+          <FlipWords key={view} words={copy.words}
+            className="block w-full whitespace-nowrap text-center font-black text-white text-[2rem] leading-tight min-[400px]:text-[2.25rem]" />
+        </motion.div>
+        <motion.p
+          key={`trail-m-${view}`}
+          className='text-base font-medium text-neutral-300'
+          variants={variants}
+          initial="hidden"
+          animate="visible"
+          transition={{ delay: 0.3 }}>{copy.trail}</motion.p>
+        <Actions stacked className='mt-7' />
       </div>
     </div>
   );

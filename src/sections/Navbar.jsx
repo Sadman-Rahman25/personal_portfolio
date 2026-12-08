@@ -71,7 +71,7 @@ const Navbar = () => {
         >
           <nav className="pb-5">
             <Navigation onNavigate={handleNavigate} />
-            <ViewSwitch className="mt-3" />
+            <ViewSwitch className="mx-auto mt-3" />
           </nav>
         </motion.div>
       )}

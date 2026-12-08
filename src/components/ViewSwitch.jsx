@@ -5,13 +5,16 @@ const OPTIONS = [
   { value: 'industry', label: 'Industry' },
 ];
 
-const ViewSwitch = ({ className = '' }) => {
+// h-11 (44px) matches the Download CV button and meets the minimum touch-target size.
+const ViewSwitch = ({ className = '', fullWidth = false }) => {
   const { view, setView } = useView();
   return (
     <div
       role="group"
       aria-label="Show my work for"
-      className={`inline-flex items-center gap-1 rounded-full border border-white/15 bg-primary/85 p-1 shadow-lg backdrop-blur-sm ${className}`}
+      className={`flex h-11 items-stretch gap-1 rounded-full border border-white/15 bg-primary/85 p-1 shadow-lg backdrop-blur-sm ${
+        fullWidth ? 'w-full' : 'w-fit'
+      } ${className}`}
     >
       {OPTIONS.map((option) => {
         const active = view === option.value;
@@ -21,9 +24,9 @@ const ViewSwitch = ({ className = '' }) => {
             type="button"
             aria-pressed={active}
             onClick={() => setView(option.value)}
-            className={`cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium transition-colors md:px-5 md:text-base ${
-              active ? 'bg-mint text-primary' : 'text-neutral-300 hover:text-white'
-            }`}
+            className={`cursor-pointer rounded-full px-5 text-sm font-semibold transition-colors md:text-base ${
+              fullWidth ? 'flex-1' : ''
+            } ${active ? 'bg-mint text-primary' : 'text-neutral-300 hover:text-white'}`}
           >
             {option.label}
           </button>
