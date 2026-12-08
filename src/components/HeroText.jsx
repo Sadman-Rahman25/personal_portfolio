@@ -22,7 +22,7 @@ const Actions = ({ className }) => (
       href={cvHref}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center gap-2 rounded-full border border-sand/60 px-5 py-2 text-sm font-medium text-sand transition-colors hover:bg-sand hover:text-primary md:text-base"
+      className="inline-flex items-center gap-2 rounded-full bg-sand px-5 py-2 text-sm font-semibold text-primary shadow-lg transition-colors hover:bg-[#f3c57a] md:text-base"
     >
       Download CV
     </a>

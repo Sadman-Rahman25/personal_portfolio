@@ -4,7 +4,7 @@ import { Particles } from '../components/Particles';
 const Experiences = () => (
   <section
     id="experience"
-    className="relative isolate overflow-hidden section-soft-edges c-space pt-20 pb-16 md:pt-24 scroll-mt-24"
+    className="relative isolate overflow-hidden section-soft-edges c-space pt-20 pb-24 md:pt-24 scroll-mt-24"
   >
     <Particles className="absolute inset-0 z-0 opacity-70" quantity={120} ease={70} size={1} color={'#d9e7ff'} refresh />
     <div className="relative z-10">

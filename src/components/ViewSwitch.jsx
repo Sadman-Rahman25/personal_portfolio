@@ -11,7 +11,7 @@ const ViewSwitch = ({ className = '' }) => {
     <div
       role="group"
       aria-label="Show my work for"
-      className={`inline-flex items-center gap-1 rounded-full border border-white/15 bg-midnight/70 p-1 backdrop-blur-sm ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full border border-white/15 bg-primary/85 p-1 shadow-lg backdrop-blur-sm ${className}`}
     >
       {OPTIONS.map((option) => {
         const active = view === option.value;
