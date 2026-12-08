@@ -3,39 +3,42 @@ import Card from '../components/Card';
 import { Globe } from '../components/globe';
 import { Frameworks } from '../components/Frameworks';
 import { Particles } from '../components/Particles';
+import { aboutCopyByView } from '../constants';
+import { useView } from '../view/ViewContext';
 const About = () => {
+    const { view } = useView();
     const grid2Container= useRef();
     const grid5Container = useRef();
     const techStackGroups = [
         {
             title: 'Languages',
-            items: 'Python, JavaScript, C++, Assembly',
+            items: 'Python, SQL, C++, JavaScript',
         },
         {
-            title: 'AI & ML',
-            items: 'PyTorch, TensorFlow, Keras, Scikit-learn',
+            title: 'Machine Learning',
+            items: 'PyTorch, TensorFlow, Keras, Scikit-learn, Hugging Face Transformers',
         },
         {
-            title: 'Web & APIs',
-            items: 'React, MERN, Flask, REST API Development',
+            title: 'LLMs & Retrieval',
+            items: 'SFT, DPO, GRPO, RAG, GraphRAG, LlamaIndex, LangGraph, Qdrant, Neo4j, BM25',
         },
         {
             title: 'Data & Databases',
-            items: 'Pandas, SQL, MySQL, MongoDB',
+            items: 'Pandas, SQL, MySQL, MongoDB, Power BI, Excel',
         },
         {
-            title: 'Developer Tools',
-            items: 'Git, Web Scraping, Excel, Quartus, Power BI',
+            title: 'Tools',
+            items: 'Git, Kaggle, Google Colab, LaTeX, Streamlit, Google Apps Script',
         },
         {
             title: 'Systems & Hardware',
-            items: 'OpenGL, Cisco Packet Tracer, LTSpice, Raspberry Pi',
+            items: 'OpenGL, LTspice, Quartus, Arduino',
         },
     ];
     const interests = [
-        'Data Analysis',
-        'Generative AI',
-        'Vision-Language Models',
+        'NLP for Bengali',
+        'RAG & LLMs',
+        'Vision for Agriculture',
         'Playing Instruments',
         'Cooking',
         'Watching Series',
@@ -54,15 +57,11 @@ const About = () => {
         <div className='grid grid-cols-1 gap-4 md:grid-cols-6 md:auto-rows-[18rem] mt-12'>
         {/* Grid 1 */}
         <div className='relative flex items-end grid-default-color grid-1'>
-            <img src='assets/coding-pov.png'
+            <img src='assets/coding-pov.png' alt=''
              className='absolute scale-1.75 -right-20 -top-4 md:scale-[3] md:left-1/2 md:inset-y-10 lg:scale-[2.5]'/>
             <div className='z-10'>
-                <p className='headtext'> Hi I'm S.M. Sadman Rahman</p>
-                <p className='subheadtext'>Computer Science student at BRAC University with a strong interest in Data Analytics, Machine Learning and Artificial Intelligence.
-
-                    I enjoy analyzing complex datasets, building intelligent systems, and developing software that solves real-world problems. My work includes projects in computer vision, game development, VLSI systems, and full-stack web development.
-
-                    Currently, I am exploring research opportunities in AI-driven healthcare, livestock disease detection, and data-driven systems.</p>
+                <p className='headtext'> Hi, I'm S.M. Sadman Rahman</p>
+                <p className='subheadtext'>{aboutCopyByView[view]}</p>
             </div>
             <div className='absolute inset-x-0 bottom-4 h-1/2 pointer-events-none sm:h-1/3 bg-linear-to-t from-indigo'></div>
         </div>
@@ -96,8 +95,8 @@ const About = () => {
                 <div className='space-y-2 pr-18 sm:pr-22 md:max-w-[72%] md:space-y-1.5 md:pr-2'>
                     <div className='rounded-xl border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm'>
                         <p className='text-sm font-semibold text-white md:text-base'>BSc in Computer Science and Engineering</p>
-                        <p className='mt-0.5 text-xs text-neutral-300 md:text-sm'>BRAC University · 2022 - 2026</p>
-                        <p className='mt-1 text-xs font-medium text-mint md:text-sm'>CGPA: 3.61</p>
+                        <p className='mt-0.5 text-xs text-neutral-300 md:text-sm'>BRAC University · 2022 – 2026 · Graduated</p>
+                        <p className='mt-1 text-xs font-medium text-mint md:text-sm'>CGPA: 3.63 / 4.00</p>
                     </div>
 
                     <div className='grid grid-cols-1 gap-2 sm:grid-cols-2'>
@@ -166,9 +165,9 @@ const About = () => {
                 <div className='hidden md:block'>
                     <p className='text-4xl font-semibold text-white/70 md:text-5xl'>Interests</p>
 
-                    <Card style={{rotate: '-8deg', top:'18%', left:'10%'}} text='Data Analysis' containerRef={grid5Container}/>
-                    <Card style={{rotate: '9deg', top:'12%', left:'36%'}} text='Generative AI' containerRef={grid5Container}/>
-                    <Card style={{rotate: '-10deg', top:'22%', right:'9%'}} text='Vision-Language Models' containerRef={grid5Container}/>
+                    <Card style={{rotate: '-8deg', top:'18%', left:'10%'}} text='NLP for Bengali' containerRef={grid5Container}/>
+                    <Card style={{rotate: '9deg', top:'12%', left:'36%'}} text='RAG & LLMs' containerRef={grid5Container}/>
+                    <Card style={{rotate: '-10deg', top:'22%', right:'9%'}} text='Vision for Agriculture' containerRef={grid5Container}/>
                     <Card style={{rotate: '11deg', bottom:'14%', left:'15%'}} text='Playing Instruments' containerRef={grid5Container}/>
                     <Card style={{rotate: '-7deg', bottom:'10%', left:'43%'}} text='Cooking' containerRef={grid5Container}/>
                     <Card style={{rotate: '8deg', bottom:'16%', right:'10%'}} text='Watching Series' containerRef={grid5Container}/>
@@ -181,7 +180,7 @@ const About = () => {
         <div className='grid-default-color grid-6'>
             <div className='relative z-10 w-full pr-2 md:w-[62%] md:pr-0'>
                 <p className='text-lg font-semibold tracking-tight text-white md:text-2xl'>Tech Stack</p>
-                <p className='mt-1 max-w-xl text-xs text-neutral-300 md:text-sm'>Tools I use to build data-driven, AI-powered, and full-stack products.</p>
+                <p className='mt-1 max-w-xl text-xs text-neutral-300 md:text-sm'>Tools I use for research, LLM and RAG systems, and data analysis.</p>
 
                 <div className='mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 md:mt-5 md:gap-3.5'>
                     {techStackGroups.map((group) => (

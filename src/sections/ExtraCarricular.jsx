@@ -119,7 +119,7 @@ const ReviewCard = ({ img, initials: customInitials, name, username, body }) => 
 
 export default function ExtraCarricular() {
   return (
-    <section className="relative isolate overflow-hidden section-soft-edges items-start min-h-screen pt-20 md:pt-30">
+    <section id="extracurricular" className="relative isolate overflow-hidden section-soft-edges items-start min-h-screen pt-20 md:pt-30">
       <Particles
         className="absolute inset-0 z-0 opacity-75"
         quantity={140}

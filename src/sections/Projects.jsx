@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Project from "../components/Project";
-import { projectSections } from "../constants";
+import { orderedGroups } from "../view/projectOrder";
+import { useView } from "../view/ViewContext";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { Particles } from "../components/Particles";
 const Projects = () => {
@@ -13,6 +14,7 @@ const Projects = () => {
     y.set(e.clientY + 20);
   };
   const [preview, setPreview] = useState(null);
+  const { view } = useView();
   return (
     <section
       id="projects"
@@ -28,10 +30,10 @@ const Projects = () => {
         refresh
       />
       <div className="relative z-10">
-        <h2 className="text-heading">My Selected Projects</h2>
+        <h2 className="text-heading">Selected Projects</h2>
         <div className="bg-linear-to-r from-transparent via-neutral-700 to-transparent mt-12 h-px w-full" />
         <div className="mt-8 space-y-10">
-          {projectSections.map((section) => (
+          {orderedGroups(view).map((section) => (
             <div key={section.id} className="space-y-3">
               <div className="inline-flex flex-col items-start w-fit">
                 <h3 className="text-xl font-semibold text-[#f3c57a] md:text-2xl">

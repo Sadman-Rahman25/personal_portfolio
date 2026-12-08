@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import emailjs from '@emailjs/browser';
+import { cvHref } from '../constants';
 import { Particles } from '../components/Particles';
 import Alert from '../components/Alert';
 
@@ -78,9 +79,16 @@ const Contact = () => {
         <div className="mb-8 flex w-full flex-col items-start gap-3">
           <h2 className="text-heading">Let&apos;s Talk</h2>
           <p className="font-normal text-neutral-400">
-            Whether you&apos;re looking to build a new website, improve your existing platform, or bring a
-            unique project to life, I&apos;m here to help.
+            Open to graduate study and research collaborations, and to data and ML roles. Send me a
+            message, or reach me at{" "}
+            <a className="text-sand hover:underline" href="mailto:25sadmanrahman@gmail.com">
+              25sadmanrahman@gmail.com
+            </a>
+            .
           </p>
+          <a className="text-sm font-medium text-mint hover:underline" href={cvHref} target="_blank" rel="noreferrer">
+            Download my CV (PDF)
+          </a>
         </div>
         <form className="w-full" onSubmit={handleSubmit}>
           <div className="mb-5">
