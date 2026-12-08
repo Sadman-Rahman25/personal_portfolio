@@ -571,7 +571,7 @@ export const mySocials = [
   {
     name: "GitHub",
     href: "https://github.com/Sadman-Rahman25",
-    icon: "/assets/logos/github.svg",
+    icon: "/assets/socials/github.svg",
   },
   {
     name: "LinkedIn",

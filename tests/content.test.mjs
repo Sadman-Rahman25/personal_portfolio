@@ -75,3 +75,10 @@ test('published CV exists and carries no referee contact details', async () => {
   assert.match(text, /References available on request/);
   assert.match(text, /S\. M\. Sadman Rahman/);
 });
+
+test('footer social icons are white so they show on the dark footer', () => {
+  for (const s of content.mySocials) {
+    const svg = readFileSync(publicPath(s.icon), 'utf8');
+    assert.match(svg, /fill="(white|#fff|#ffffff)"/i, `${s.name} icon is not white`);
+  }
+});

@@ -12,7 +12,7 @@ const Footer = () => {
         </div>
         <div className="flex items-center justify-center gap-3 md:flex-1">
           {mySocials.map((social, index) => (
-            <a href={social.href} key={index} aria-label={social.name}>
+            <a href={social.href} key={index} aria-label={social.name} target="_blank" rel="noreferrer">
               <img src={social.icon} className="h-5 w-5" alt={social.name} />
             </a>
           ))}
