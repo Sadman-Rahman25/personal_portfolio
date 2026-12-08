@@ -1,360 +1,413 @@
-const projectData = [
+// Content for the portfolio. Facts follow the Academic CV (Dec 2026) and the public GitHub repos.
+// Both views (research / industry) show everything; only order and emphasis change.
+
+const tag = (id, name, path) => (path ? { id, name, path } : { id, name });
+
+export const cvHref = "/Sadman_Rahman_CV.pdf";
+
+export const projectData = [
+  // ---------- LLMs, RAG & NLP ----------
+  {
+    id: 13,
+    title: "GraphRAG for Literature Retrieval and Question Answering",
+    description:
+      "A GraphRAG system over 3,500 scientific papers that combines a Neo4j knowledge graph, dense vector retrieval and citation-grounded LLM answers.",
+    subDescription: [
+      "Built a knowledge graph of 3,500 papers, 16,976 authors, 157 methods, 47 datasets and 30,000+ relationships for multi-hop, entity-aware retrieval.",
+      "Combined BGE embeddings, graph traversal and reciprocal rank fusion (RRF).",
+      "Improved Recall@10 by 21.8% (0.601 → 0.732) and answer coverage from 0.304 to 0.438 over vector-only retrieval.",
+    ],
+    href: "https://github.com/Sadman-Rahman25/arxiv_graphrag",
+    image: "/assets/projects/graphrag.jpg",
+    tags: [
+      tag(1, "Python", "/assets/logos/python.png"),
+      tag(2, "Neo4j"),
+      tag(3, "GraphRAG"),
+      tag(4, "BGE"),
+    ],
+  },
+  {
+    id: 14,
+    title: "Hybrid RAG for SEC 10-K Financial Question Answering",
+    description:
+      "A citation-grounded RAG system over SEC 10-K filings from Apple, Microsoft, NVIDIA, Tesla and Meta.",
+    subDescription: [
+      "Designed a hybrid retrieval pipeline (BGE-large embeddings, BM25, RRF) with Llama 3.3 70B for grounded answers.",
+      "Indexed 3,172 filing chunks, supporting single-company, comparative and temporal questions.",
+    ],
+    href: "https://github.com/Sadman-Rahman25/financial-rag",
+    liveHref: "https://huggingface.co/spaces/25Sad/financial-rag",
+    image: "/assets/projects/financial-rag.jpg",
+    tags: [
+      tag(1, "Python", "/assets/logos/python.png"),
+      tag(2, "LlamaIndex"),
+      tag(3, "Qdrant"),
+      tag(4, "BM25"),
+    ],
+  },
+  {
+    id: 15,
+    title: "Agentic Research Analysis System",
+    description:
+      "A five-agent research system that breaks a question down and gathers evidence from the web, arXiv and GitHub.",
+    subDescription: [
+      "Built with LangGraph, Groq, Tavily and the arXiv API.",
+      "Implemented source-grounded claim verification, reaching 90%+ grounded claims through an automated validation pipeline.",
+    ],
+    href: "https://github.com/Sadman-Rahman25/Agentic_Research_Analyst",
+    image: "/assets/projects/agentic-research.jpg",
+    tags: [
+      tag(1, "Python", "/assets/logos/python.png"),
+      tag(2, "LangGraph"),
+      tag(3, "Groq"),
+      tag(4, "Tavily"),
+    ],
+  },
+  {
+    id: 16,
+    title: "Bangla PDF Summarizer",
+    description:
+      "A deployed Bengali document summariser for Unicode, scanned and handwritten files.",
+    subDescription: [
+      "Extracts text from PDFs with PyMuPDF and generates context-aware summaries with Google GenAI models.",
+      "Designed the end-to-end pipeline: PDF parsing, Bangla text preprocessing, prompt engineering and Streamlit deployment.",
+    ],
+    href: "https://github.com/Sadman-Rahman25/Bangla-pdf-summarizer",
+    liveHref: "https://bangla-pdf-summarizer-sadman25.streamlit.app/",
+    image: "/assets/projects/bangla-pdf-summarizer.jpg",
+    tags: [
+      tag(1, "Python", "/assets/logos/python.png"),
+      tag(2, "PyMuPDF"),
+      tag(3, "Google GenAI"),
+      tag(4, "Streamlit"),
+    ],
+  },
+  // ---------- Computer Vision ----------
+  {
+    id: 17,
+    title: "U-Net and Attention U-Net for Multi-Class Image Segmentation",
+    description:
+      "A pipeline combining U-Net and Attention U-Net for segmentation and classification on a multi-class pet dataset.",
+    subDescription: [
+      "Trained and compared U-Net and Attention U-Net architectures.",
+      "Evaluated with mean IoU and the Dice coefficient.",
+    ],
+    href: "https://github.com/Sadman-Rahman25/U-Net-Attention-U-Net-for-Multi-Class-Pet-Image-Segmentation-and-Classification",
+    image: "/assets/projects/unet-segmentation.jpg",
+    tags: [
+      tag(1, "Python", "/assets/logos/python.png"),
+      tag(2, "Deep Learning"),
+    ],
+  },
   {
     id: 1,
     title: "Dog Breed Classifier",
     description:
-      "Built a CNN-based image classification model to identify dog breeds using deep learning techniques.",
+      "A custom CNN that classifies dog breeds from images, reaching 95% accuracy.",
     subDescription: [
-      "Developed a custom CNN model using Keras with multiple Conv2D, MaxPooling, and Dense layers for image classification.",
-      "Preprocessed dataset by resizing images to 224x224, normalizing pixel values, and applying one-hot encoding for labels.",
-      "Trained and validated model using train-test split, achieving high accuracy on multi-class breed classification.",
-      "Visualized training performance using accuracy plots and evaluated predictions on unseen test images.",
+      "Built a custom CNN in Keras with Conv2D, MaxPooling and Dense layers.",
+      "Preprocessed images (resized to 224×224, normalised) and one-hot encoded the labels; used augmentation and optimisation to improve accuracy.",
+      "Tracked training with accuracy plots and checked predictions on unseen test images.",
     ],
     href: "https://github.com/Sadman-Rahman25/Dog-Breed-Classifier",
-    logo: "",
     image: "/assets/projects/Dog_Breed.png",
     tags: [
-      {
-        id: 1,
-        name: "Python",
-        path: "/assets/logos/python.png",
-      },
-      {
-        id: 2,
-        name: "TensorFlow",
-        path: "/assets/logos/tensorflow.png",
-      },
+      tag(1, "Python", "/assets/logos/python.png"),
+      tag(2, "TensorFlow", "/assets/logos/tensorflow.png"),
     ],
   },
+  // ---------- Data Analytics ----------
   {
     id: 2,
-    title: "Customer Shopping Behavior Analysis",
+    title: "Customer Shopping Behaviour Analysis",
     description:
-      "Analyzed customer transaction data to uncover purchasing patterns, revenue trends, and customer segmentation insights.",
+      "Analysed customer transaction data to find purchasing patterns, revenue trends and customer segments.",
     subDescription: [
-      "Processed and analyzed transaction dataset using Python and SQL to identify key sales trends and customer behavior patterns.",
-      "Performed customer segmentation based on purchase frequency, spending, and product preferences.",
-      "Generated KPIs such as total revenue, average order value, and top-performing product categories.",
-      "Built interactive dashboard using Excel, Google Sheets, and Power BI for stakeholder insights and data-driven decision making.",
+      "Processed and analysed the transaction dataset with Python and SQL to find sales trends and behaviour patterns.",
+      "Segmented customers by purchase frequency, spending and product preferences.",
+      "Calculated KPIs such as total revenue, average order value and top-performing categories.",
+      "Built an interactive dashboard in Power BI, Excel and Google Sheets for stakeholders.",
     ],
-    href: "",
-    logo: "",
+    href: "https://github.com/Sadman-Rahman25/Customer-Shopping-Behavior-Analytics-SQL-Python-Power-BI",
     image: "/assets/projects/customer-analysis.png",
     tags: [
-      {
-        id: 1,
-        name: "SQL",
-        path: "/assets/logos/SQL.png",
-      },
-      {
-        id: 2,
-        name: "Python",
-        path: "/assets/logos/python.png",
-      },
-      {
-        id: 3,
-        name: "Power BI",
-        path: "/assets/logos/powerbi.png",
-      },
-      {
-        id: 4,
-        name: "Excel",
-        path: "/assets/logos/excel.png",
-      },
+      tag(1, "SQL", "/assets/logos/SQL.png"),
+      tag(2, "Python", "/assets/logos/python.png"),
+      tag(3, "Power BI", "/assets/logos/powerbi.png"),
+      tag(4, "Excel", "/assets/logos/excel.png"),
     ],
   },
   {
     id: 3,
-    title: "RCM Data Analysis - Closed Encounters",
+    title: "RCM Data Analysis – Closed Encounters",
     description:
-      "Analyzed discrepancies between EHR and database encounters to identify missing records and optimize revenue cycle processes.",
+      "Healthcare revenue-cycle analysis of 239 missing closed encounters between the EHR and the database, tracing root causes through CPT code patterns.",
     subDescription: [
-      "Performed data comparison using unique Encounter_ID (Patient, Date, Provider) to detect missing encounters between EHR and DB.",
-      "Identified root causes such as invalid CPT codes, formatting inconsistencies, and data mismatches impacting data import.",
-      "Calculated key metrics including missing rate, unique encounter counts, and CPT distribution using Google Sheets functions.",
-      "Designed stakeholder-focused dashboard with insights on revenue leakage, reporting gaps, and process improvement recommendations.",
+      "Matched records on a unique encounter key (patient, date, provider) to find encounters missing between the EHR and the database.",
+      "Found root causes such as invalid CPT codes, formatting inconsistencies and data mismatches that blocked imports.",
+      "Calculated missing rate, unique encounter counts and CPT distribution with Google Sheets functions.",
+      "Designed a stakeholder dashboard on revenue leakage, reporting gaps and process improvements.",
     ],
-    href: "",
-    logo: "",
+    href: "https://github.com/Sadman-Rahman25/RCM-Closed-Encounters-Analysis-EHR-Data-Reconciliation-Case-Study",
     image: "/assets/projects/rcm-analysis.png",
     tags: [
-      {
-        id: 1,
-        name: "Excel",
-        path: "/assets/logos/excel.png",
-      },
+      tag(1, "Excel", "/assets/logos/excel.png"),
+      tag(2, "Google Sheets"),
     ],
   },
+  // ---------- Systems, Software & Hardware ----------
   {
     id: 4,
     title: "Mini File System Builder (C)",
-description: "Implemented a custom minimal file system in C with support for superblock, inodes, and directory structures.",
-subDescription: [
-  "Designed core file system structures including superblock, inode, and directory entry with strict size constraints :contentReference[oaicite:0]{index=0}.",
-  "Implemented data integrity mechanisms using CRC32 checksums for superblock and inode validation.",
-  "Developed file system builder to initialize root directory and manage disk image creation via CLI input :contentReference[oaicite:1]{index=1}.",
-  "Handled low-level memory layout, block management, and file system metadata operations in a Unix-like environment.",
-],
-    href: "https://github.com/Sadman-Rahman25/MKFS_MINI_VSFS---Minimal-Virtual-Simple-File-System-Builder",
-    logo: "",
-    image: "/assets/projects/file-system.png",
-    tags: [
-      {
-        id: 1,
-        name: "C++",
-        path: "/assets/logos/cplusplus.svg",
-      },
+    description:
+      "A minimal virtual file system builder in C with a superblock, inodes and directory structures.",
+    subDescription: [
+      "Designed the core structures (superblock, inode, directory entry) under strict size constraints.",
+      "Added CRC32 checksums to validate the superblock and inodes.",
+      "Built a command-line tool that creates the disk image and initialises the root directory.",
+      "Handled low-level memory layout, block management and file system metadata in a Unix-like environment.",
     ],
+    href: "https://github.com/Sadman-Rahman25/MKFS_MINI_VSFS---Minimal-Virtual-Simple-File-System-Builder",
+    image: "/assets/projects/file-system.png",
+    tags: [tag(1, "C")],
   },
   {
     id: 5,
     title: "Movie Ticket Booking System (Database Design)",
-description: "Designed a relational database system for a movie ticket booking platform using ER diagrams and SQL for efficient data management.",
-subDescription: [
-  "Created a comprehensive ER diagram modeling entities like users, movies, tickets, payments, showtimes, and locations.",
-  "Established relationships between tables (User, Movie, Ticket, Payment, Reviews, Showtimes) with proper primary and foreign keys.",
-  "Implemented normalized database schema to ensure data integrity, reduce redundancy, and support scalable operations.",
-  "Developed SQL queries to manage bookings, payments, movie availability, and user interactions within the system.",
-],
-    href: "",
-    logo: "",
-    image: "/assets/projects/movie-booking-db.png",
-    tags: [
-      {
-        id: 1,
-        name: "SQL",
-        path: "/assets/logos/SQL.png",
-      },
+    description:
+      "A relational database design for a movie ticket booking platform, from ER diagram to SQL.",
+    subDescription: [
+      "Modelled users, movies, tickets, payments, showtimes, reviews and locations in an ER diagram.",
+      "Defined relationships with primary and foreign keys.",
+      "Normalised the schema to protect data integrity and reduce redundancy.",
+      "Wrote SQL queries for bookings, payments, movie availability and user interactions.",
     ],
+    href: "",
+    image: "/assets/projects/movie-booking-db.png",
+    tags: [tag(1, "SQL", "/assets/logos/SQL.png")],
   },
   {
     id: 6,
     title: "Quiz Game in Assembly",
-description: "Developed an interactive console-based quiz game using x86 Assembly language with real-time user input and scoring system.",
-subDescription: [
-  "Implemented a 10-question quiz system with multiple-choice answers and dynamic scoring using DOS interrupts :contentReference[oaicite:0]{index=0}.",
-  "Designed user interface with ASCII art, structured layout, and centered text display for enhanced user experience.",
-  "Handled input processing, case conversion, and answer validation logic within Assembly constraints.",
-  "Calculated and displayed final score using manual decimal conversion and low-level register operations.",
-]
-,
-    href: "https://github.com/Sadman-Rahman25/GameX-Quiz-Engine-Assembly-Edition-",
-    logo: "",
-    image: "/assets/projects/quiz-game-assembly.png",
-    tags: [
-      {
-        id: 1,
-        name: "Assembly",
-        path: "/assets/logos/assembly.png",
-      },
+    description:
+      "A console quiz game in x86 Assembly with real-time input and scoring.",
+    subDescription: [
+      "Built a 10-question multiple-choice quiz with scoring, using DOS interrupts.",
+      "Designed the interface with ASCII art and centred text.",
+      "Handled input, case conversion and answer validation within Assembly's constraints.",
+      "Displayed the final score through manual decimal conversion and register operations.",
     ],
+    href: "https://github.com/Sadman-Rahman25/GameX-Quiz-Engine-Assembly-Edition-",
+    image: "/assets/projects/quiz-game-assembly.png",
+    tags: [tag(1, "Assembly", "/assets/logos/assembly.png")],
   },
   {
     id: 7,
     title: "Smart Vehicle Accident Detection & SOS Alert System",
-description: "Developed an IoT-based system that detects vehicle accidents in real time and automatically sends SOS alerts with GPS location to emergency contacts.",
-subDescription: [
-  "Integrated sensors (accelerometer, vibration, and sound) with Arduino to detect crashes, abnormal motion, and rollover conditions.",
-  "Implemented false alarm prevention using a 15-second delay and manual override switch for driver confirmation.",
-  "Utilized GPS module to capture real-time location and convert it into a Google Maps link for precise tracking.",
-  "Enabled GSM-based communication (SIM800L) to send automated SMS alerts with accident details to emergency contacts.",
-]
-
-,
+    description:
+      "An IoT system that detects vehicle accidents in real time and sends SOS alerts with GPS location to emergency contacts.",
+    subDescription: [
+      "Combined accelerometer, vibration and sound sensors with an Arduino to detect crashes, abnormal motion and rollovers.",
+      "Prevented false alarms with a 15-second delay and a manual override switch for the driver.",
+      "Used a GPS module to capture the location as a Google Maps link.",
+      "Sent automatic SMS alerts with accident details through a SIM800L GSM module.",
+    ],
     href: "",
-    logo: "",
     image: "/assets/projects/accident-detection.jpeg",
     tags: [
-      {
-        id: 1,
-        name: "Arduino UNO",
-        path: "/assets/logos/arduino.png",
-      },
-       {
-        id: 2,
-        name: "GPS Module",
-        path: "/assets/logos/gps.png",
-      },
-       {
-        id: 3,
-        name: "GSM Module",
-        path: "/assets/logos/gsm.png",
-      },
-       {
-        id: 4,
-        name: "ULTRASONIC Sensor",
-        path: "/assets/logos/ultrasonic.png",
-      },
-       {
-        id: 5,
-        name: "SOUND Sensor",
-        path: "/assets/logos/sound.png",
-      },
-       {
-        id: 6,
-        name: "GYRO Sensor",
-        path: "/assets/logos/gyro.png",
-      },
-       {
-        id: 7,
-        name: "LCD Display",
-        path: "/assets/logos/lcd.png",
-      },
-
+      tag(1, "Arduino UNO", "/assets/logos/arduino.png"),
+      tag(2, "GPS Module", "/assets/logos/gps.png"),
+      tag(3, "GSM Module", "/assets/logos/gsm.png"),
+      tag(4, "Ultrasonic Sensor", "/assets/logos/ultrasonic.png"),
+      tag(5, "Sound Sensor", "/assets/logos/sound.png"),
+      tag(6, "Gyro Sensor", "/assets/logos/gyro.png"),
+      tag(7, "LCD Display", "/assets/logos/lcd.png"),
     ],
   },
   {
     id: 8,
-    title: "Line Following Robot Without Microcontroller",
-description: "Designed and implemented a hardware-based line following robot using IR sensors and motor driver circuits without a microcontroller.",
-subDescription: [
-  "Built dual IR sensor modules with LM358 comparator to detect line position and generate control signals.",
-  "Integrated L293D motor driver to control two DC motors based on sensor input for autonomous movement.",
-  "Designed complete circuit with voltage regulation (7805) and power management using 9V battery.",
-  "Achieved real-time path correction using analog signal processing without any programmable controller.",
-]
-,
-    href: "",
-    logo: "",
+    title: "Line Following Robot Without a Microcontroller",
+    description:
+      "A hardware-only line following robot built from IR sensors and a motor driver, with no microcontroller.",
+    subDescription: [
+      "Built dual IR sensor modules with LM358 comparators to detect the line and generate control signals.",
+      "Drove two DC motors through an L293D motor driver based on the sensor input.",
+      "Designed the full circuit with 7805 voltage regulation and a 9V battery.",
+      "Achieved real-time path correction with analogue signal processing alone.",
+    ],
+    href: "https://github.com/Sadman-Rahman25/Line-Following-Robot-Without-Microcontroller",
     image: "/assets/projects/line-following-robot.jpg",
     tags: [
-      {
-        id: 1,
-        name: "IC 7805",
-        path: "/assets/logos/7805.png",
-      },
-      {
-        id: 2,
-        name: "IR sensor LM358",
-        path: "/assets/logos/lm358.png",
-      },
-      {
-        id: 3,
-        name: "L293D motor driver",
-        path: "/assets/logos/L293D.png",
-      },
+      tag(1, "IC 7805", "/assets/logos/7805.png"),
+      tag(2, "IR sensor LM358", "/assets/logos/lm358.png"),
+      tag(3, "L293D motor driver", "/assets/logos/LD293D.png"),
     ],
   },
   {
     id: 9,
     title: "Vending Machine Controller (Verilog)",
-description: "Designed a finite state machine-based vending machine in Verilog supporting variable product pricing and dynamic cash handling.",
-subDescription: [
-  "Implemented FSM with multiple states to handle money insertion, purchase validation, and state transitions :contentReference[oaicite:0]{index=0}.",
-  "Supported variable product values with inputs for different denominations (5, 10, 20 Tk) and dynamic total calculation.",
-  "Developed logic for purchase confirmation and automatic cash return for excess or cancelled transactions.",
-  "Validated design through simulation waveforms demonstrating correct behavior for different pricing scenarios.",
-]
-,
+    description:
+      "A finite state machine vending machine in Verilog with variable product pricing and cash handling.",
+    subDescription: [
+      "Implemented an FSM for money insertion, purchase validation and state transitions.",
+      "Supported 5, 10 and 20 Tk inputs with a running total.",
+      "Added purchase confirmation and automatic change return for excess or cancelled transactions.",
+      "Validated the design with simulation waveforms for different pricing scenarios.",
+    ],
     href: "",
-    logo: "",
     image: "/assets/projects/vending-machine-verilog.png",
     tags: [
-      {
-        id: 1,
-        name: "Verilog",
-        path: "/assets/logos/verilog.png",
-      },
-      {
-        id: 2,
-        name: "Quartus",
-        path: "/assets/logos/quartus.png",
-      },
+      tag(1, "Verilog", "/assets/logos/verilog.png"),
+      tag(2, "Quartus", "/assets/logos/quartus.png"),
     ],
   },
+  // ---------- Business & Innovation ----------
   {
     id: 10,
     title: "Dermotech – AI Skincare Recommendation System",
-description: "Developed an AI-powered skincare platform providing personalized recommendations and dermatology insights tailored for South Asian users.",
-subDescription: [
-  "Pitch to build an AI-driven system using facial analysis and LLM integration to generate personalized skincare recommendations based on skin type, age, and preferences :contentReference[oaicite:0]{index=0}.",
-  "Addressed regional challenges by focusing on South Asian skin types and affordability through tier-based product suggestions.",
-  "Designed end-to-end pipeline including image capture, face detection, feature extraction, and decision-making workflow.",
-  "Integrated business insights such as market analysis, user feedback, and ESG-focused sustainability considerations for real-world impact.",
-]
-
-,
-    href: "",
-    logo: "",
-    image: "/assets/projects/dermotech-ai-skincare.png",
-    tags: [
-      {
-
-      },
+    description:
+      "A pitch for an AI skincare platform giving personalised recommendations for South Asian users.",
+    subDescription: [
+      "Proposed a system that uses facial analysis and an LLM to recommend skincare by skin type, age and preferences.",
+      "Focused on South Asian skin types and affordability through tiered product suggestions.",
+      "Designed the pipeline: image capture, face detection, feature extraction and decision-making.",
+      "Covered market analysis, user feedback and ESG considerations.",
     ],
+    href: "",
+    image: "/assets/projects/dermotech-ai-skincare.png",
+    tags: [tag(1, "Computer Vision"), tag(2, "LLM"), tag(3, "Business case")],
   },
   {
     id: 11,
     title: "Ukil Saheb – AI Legal Assistance Platform",
-description: "Developed an AI-powered legal assistance platform providing affordable, accessible, and Bengali-language legal support to bridge the justice gap in Bangladesh.",
-subDescription: [
-  "Pitch to build a chatbot that simplifies complex legal terms into plain Bangla and provides step-by-step legal guidance for users.",
-  "Implemented AI-driven case triage, document generation, and intelligent lawyer-client matching based on expertise and case type.",
-  "Designed a scalable multi-platform system (mobile app, chat, IVR) to ensure accessibility across urban and rural populations.",
-  "Integrated business model with micro-subscription, NGO partnerships, and legal consultations to ensure sustainability and impact.",
-],
-tagline: "ন্যায়বিচার সবার জন্য (Justice for Everyone)"
-,
-    href: "",
-    logo: "",
-    image: "/assets/projects/ukil-saheb-ai-legal-assistance-platform.png",
-    tags: [
-      {
-        
-      },
+    description:
+      "A pitch for an affordable, Bengali-language AI legal assistant to help close the justice gap in Bangladesh.",
+    subDescription: [
+      "Proposed a chatbot that explains legal terms in plain Bangla and gives step-by-step guidance.",
+      "Planned case triage, document generation and lawyer–client matching by expertise and case type.",
+      "Designed for mobile app, chat and IVR so it reaches both urban and rural users.",
+      "Built the business model around micro-subscriptions, NGO partnerships and paid consultations.",
     ],
+    tagline: "ন্যায়বিচার সবার জন্য (Justice for Everyone)",
+    href: "",
+    image: "/assets/projects/ukil-saheb-ai-legal-assistance-platform.png",
+    tags: [tag(1, "NLP"), tag(2, "Bangla"), tag(3, "Business case")],
   },
   {
     id: 12,
     title: "AgriConnect – Smart Agricultural Supply Chain Platform",
-description: "Developed a digital platform connecting farmers directly with consumers and retailers, reducing supply chain inefficiencies using mobile, IoT, and AI technologies.",
-subDescription: [
-  "Pitch to design a mobile-based marketplace enabling farmers to sell directly to consumers, eliminating middlemen and increasing farmer profit margins :contentReference[oaicite:0]{index=0}.",
-  "Integrated IoT-enabled smart storage and logistics solutions to reduce post-harvest losses and improve food quality.",
-  "Incorporated data-driven features such as real-time pricing, demand forecasting, and transparent supply chain tracking.",
-  "Conducted business analysis including SWOT, PESTLE, and ROI to evaluate scalability, sustainability, and market impact.",
-]
-,
+    description:
+      "A pitch for a platform that connects farmers directly with consumers and retailers.",
+    subDescription: [
+      "Proposed a mobile marketplace that lets farmers sell directly and keep more of the margin.",
+      "Included IoT-enabled storage and logistics to cut post-harvest losses.",
+      "Added real-time pricing, demand forecasting and supply chain tracking.",
+      "Evaluated it with SWOT, PESTLE and ROI analysis.",
+    ],
     href: "",
-    logo: "",
     image: "/assets/projects/agriconnect-smart-agricultural-supply-chain-platform.png",
-    tags: [
-      {
-        
-      },
+    tags: [tag(1, "IoT"), tag(2, "Marketplace"), tag(3, "Business case")],
+  },
+];
+
+export const projectGroups = [
+  { id: "llm-rag-nlp", title: "LLMs, RAG & NLP", projectIds: [13, 14, 15, 16] },
+  { id: "computer-vision", title: "Computer Vision", projectIds: [17, 1] },
+  { id: "data-analytics", title: "Data Analytics", projectIds: [2, 3] },
+  { id: "systems-hardware", title: "Systems, Software & Hardware", projectIds: [4, 5, 6, 7, 8, 9] },
+  { id: "business-innovation", title: "Business & Innovation Pitches", projectIds: [10, 11, 12] },
+];
+
+export const groupOrderByView = {
+  research: ["llm-rag-nlp", "computer-vision", "data-analytics", "systems-hardware", "business-innovation"],
+  industry: ["llm-rag-nlp", "data-analytics", "computer-vision", "systems-hardware", "business-innovation"],
+};
+
+export const sectionOrderByView = {
+  research: ["home", "about", "research", "projects", "experience", "coursework", "extracurricular", "contact"],
+  industry: ["home", "about", "experience", "projects", "research", "coursework", "extracurricular", "contact"],
+};
+
+export const heroCopyByView = {
+  research: {
+    lead: "ML & NLP Researcher",
+    words: ["Bengali NLP", "LLM Fine-Tuning", "RAG Systems", "Livestock Vision"],
+    trail: "CSE Graduate, BRAC University",
+  },
+  industry: {
+    lead: "Data & ML Engineer",
+    words: ["LLM & RAG Apps", "Data Analysis", "Automation", "Computer Vision"],
+    trail: "BRAC BRIDGE Programme",
+  },
+};
+
+export const aboutCopyByView = {
+  research:
+    "Computer Science and Engineering graduate from BRAC University (2026). My research is on natural language processing for Bengali, retrieval-augmented generation, and how fine-tuning methods change what language models forget. I co-authored a computer vision paper on cattle health monitoring in Computers and Electronics in Agriculture (2026), and I am now comparing catastrophic forgetting under SFT, DPO, GRPO and Evolution Strategies.",
+  industry:
+    "Computer Science and Engineering graduate from BRAC University (2026), working in BRAC's BRIDGE Programme on automation and analytics for microinsurance. I build retrieval-augmented assistants for field staff, analyse operational data and automate manual work. My LLM and data projects include two with live demos.",
+};
+
+export const researchInterests = [
+  "NLP for low-resource languages (Bengali)",
+  "Retrieval-augmented generation",
+  "LLM fine-tuning and catastrophic forgetting",
+  "Computer vision for agriculture and livestock",
+  "Machine learning for social impact",
+];
+
+export const publications = [
+  {
+    id: 1,
+    kind: "Journal article",
+    title:
+      "A Computer Vision Driven Ecosystem for Cattle Monitoring: Multi-Disease Classification with Severity Grading, Multi-View Individual Identification, and Weight Estimation",
+    venue: "Computers and Electronics in Agriculture (Elsevier, Q1)",
+    year: "2026",
+    role: "Co-author",
+    href: "https://www.sciencedirect.com/science/article/pii/S0168169926006459",
+  },
+  {
+    id: 2,
+    kind: "Manuscript in preparation",
+    title:
+      "Does Evolution Strategies Fine-Tuning Cause Catastrophic Forgetting? A Comparison with SFT, DPO, and GRPO in Small Language Models",
+    venue: "Working title",
+    year: "",
+    role: "Author",
+    href: "",
+  },
+];
+
+export const researchProjects = [
+  {
+    id: 1,
+    title: "Computer Vision for Precision Livestock Farming",
+    status: "Published, 2026",
+    role: "Co-author, Computers and Electronics in Agriculture (Elsevier)",
+    points: [
+      "Co-developed an RGB-based computer vision ecosystem combining hierarchical multi-disease classification with severity grading, multi-view cattle identification and body weight estimation.",
+      "Contributed to dataset curation, CNN model development (EfficientNet-B1, ConvNeXt-Tiny, DenseNet121) and evaluation.",
+      "Validated on a custom dataset of 215 cattle across 15 farms, with clinical severity annotations supervised by a District Livestock Officer.",
+    ],
+    metrics: [
+      { label: "Disease accuracy", value: "89.96%" },
+      { label: "Rank-1 identification", value: "96.40%" },
+      { label: "Weight MAE", value: "35.10 kg" },
     ],
   },
-];
-
-export const projectSections = [
   {
-    id: "machine-learning-data-analytics",
-    title: "Machine Learning & Data Analytics",
-    projects: projectData.filter((project) => [1, 2, 3].includes(project.id)),
-  },
-    {
-    id: "software-development",
-    title: "Software Development",
-    projects: projectData.filter((project) => [4, 5].includes(project.id)),
-  },
-  {
-    id: "games-and-interactive-systems",
-    title: "Games & Interactive Systems",
-    projects: projectData.filter((project) => [6].includes(project.id)),
-  },
-  {
-    id: "hardware-and-embedded-systems",
-    title: "Hardware & Embedded Systems",
-    projects: projectData.filter((project) => [7, 8, 9].includes(project.id)),
-  },
-  {
-    id: "business-and-innovation-projects",
-    title: "Business & Innovation Projects",
-    projects: projectData.filter((project) => [10, 11, 12].includes(project.id)),
+    id: 2,
+    title: "Catastrophic Forgetting in LLM Fine-Tuning",
+    status: "2026 – Present",
+    role: "Independent research",
+    points: [
+      "Comparing how much general capability is lost under SFT, DPO, GRPO and Evolution Strategies (ES) fine-tuning of Qwen2.5-1.5B-Instruct and OLMo-2-1B-Instruct on GSM8K.",
+      "Extending the analysis with pass@k evaluation, the shape of ES parameter updates and Bengali capability tests.",
+    ],
+    metrics: [],
   },
 ];
-
-export const myProjects = projectData;
 
 export const courseWorkItems = [
   {
@@ -513,7 +566,18 @@ export const courseWorkItems = [
 },
 ];
 
+
 export const mySocials = [
+  {
+    name: "GitHub",
+    href: "https://github.com/Sadman-Rahman25",
+    icon: "/assets/logos/github.svg",
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/sadman-rahman-198a88284",
+    icon: "/assets/socials/linkedIn.svg",
+  },
   {
     name: "WhatsApp",
     href: "https://wa.me/8801644853527",
@@ -525,11 +589,6 @@ export const mySocials = [
     icon: "/assets/socials/fb.svg",
   },
   {
-    name: "Linkedin",
-    href: "https://www.linkedin.com/in/sadman-rahman-198a88284?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
-    icon: "/assets/socials/linkedIn.svg",
-  },
-  {
     name: "Instagram",
     href: "https://www.instagram.com/sadman_25?igsh=MTZ0bjBtNnBnbWt1eA==",
     icon: "/assets/socials/instagram.svg",
@@ -538,18 +597,22 @@ export const mySocials = [
 
 export const experiences = [
   {
-    title: "Software Developer",
-    job: "Security & Defense Projects",
-    date: "2021-2023",
+    title: "BRAC BRIDGE Programme",
+    job: "Business Automation & Analytics Unit · Microinsurance, Microfinance Programme, BRAC, Dhaka",
+    date: "Jul 2026 – Present",
     contents: [
-      "Enhanced application security and developed new features, adhering to standards set by the Passive Defense Organization and National Cyberspace Center.",
-      "Designed and implemented intuitive map interfaces using MapsUI, enhancing user experience and enabling seamless interactive map integration.",
-      "Developed applications for industrial automation, leveraging C++ and the Fatek API for PLC communication.",
-      "Enhanced responsiveness and usability of applications using Windows Forms and WPF frameworks.",
-      "Executed XML to SVG conversions using X-DOM, ensuring dynamic and efficient data visualization.",
+      "Building a prototype RAG-based FAQ assistant that answers field officers' questions from BRAC's operations manuals.",
+      "Analyse livestock insurance operational data to identify opportunities to increase growth.",
+      "Contributed to client persona research, mapping client segments and setting the sample size for fieldwork.",
+      "Building a prototype of the LSP Tracker app to scope its features, feasibility and future possibilities.",
+      "Automated the manual generation of insurance forms and emails, reducing repetitive processing work.",
+      "Conducted Training of Trainers (ToT); monitored and troubleshot Muzzle App onboarding in 777 branches.",
+      "Prepare Business Requirement Documents (BRDs) for system integration with partner insurance companies.",
+      "Collaborating with the Krishok Bondhu app team to identify improvements and new opportunities.",
     ],
   },
 ];
+
 export const reviews = [
   {
     name: "Brac University Leadership Development Forum",

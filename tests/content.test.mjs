@@ -1,0 +1,66 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import * as content from '../src/constants/index.js';
+
+const publicPath = (p) => new URL(`../public/${p.replace(/^\//, '')}`, import.meta.url);
+const { projectData, projectGroups, groupOrderByView, sectionOrderByView, publications } = content;
+const sorted = (xs) => [...xs].sort();
+
+test('no pasted AI citation artefacts in content', () => {
+  const raw = readFileSync(new URL('../src/constants/index.js', import.meta.url), 'utf8');
+  assert.ok(!raw.includes('contentReference'));
+});
+
+test('every project has named tags whose logos exist', () => {
+  for (const p of projectData) {
+    assert.ok(p.tags.length > 0, `${p.title} has no tags`);
+    for (const t of p.tags) {
+      assert.ok(t.name, `${p.title} has a tag without a name`);
+      if (t.path) assert.ok(existsSync(publicPath(t.path)), `missing logo ${t.path}`);
+    }
+  }
+});
+
+test('every project image exists', () => {
+  for (const p of projectData) assert.ok(existsSync(publicPath(p.image)), `missing image ${p.image}`);
+});
+
+test('every project is in exactly one group', () => {
+  const ids = projectGroups.flatMap((g) => g.projectIds);
+  assert.deepEqual(sorted(ids), sorted(projectData.map((p) => p.id)));
+});
+
+test('each view orders every group exactly once', () => {
+  const groupIds = sorted(projectGroups.map((g) => g.id));
+  for (const view of ['research', 'industry']) assert.deepEqual(sorted(groupOrderByView[view]), groupIds);
+});
+
+test('each view shows every section exactly once', () => {
+  assert.deepEqual(sorted(sectionOrderByView.research), sorted(sectionOrderByView.industry));
+  assert.equal(new Set(sectionOrderByView.research).size, sectionOrderByView.research.length);
+});
+
+test('views lead with different sections after About', () => {
+  assert.equal(sectionOrderByView.research[2], 'research');
+  assert.equal(sectionOrderByView.industry[2], 'experience');
+});
+
+test('journal paper links to ScienceDirect', () => {
+  assert.match(publications[0].href, /^https:\/\/www\.sciencedirect\.com\//);
+});
+
+test('CV is linked and published', () => {
+  assert.equal(content.cvHref, '/Sadman_Rahman_CV.pdf');
+});
+
+test('experience is the BRAC role, not template data', () => {
+  assert.match(content.experiences[0].title, /BRAC BRIDGE/);
+  const raw = JSON.stringify(content.experiences);
+  assert.ok(!raw.includes('Passive Defense'));
+});
+
+test('live LSP Tracker app is not linked', () => {
+  const raw = readFileSync(new URL('../src/constants/index.js', import.meta.url), 'utf8');
+  assert.ok(!raw.includes('script.google.com'));
+});
