@@ -1,7 +1,8 @@
 
 import { useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { cvHref } from '../constants';
+import { cvHrefByView } from '../constants';
+import { useView } from '../view/ViewContext';
 import { Particles } from '../components/Particles';
 import Alert from '../components/Alert';
 
@@ -10,6 +11,7 @@ const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
 const Contact = () => {
+    const { view } = useView();
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -86,7 +88,7 @@ const Contact = () => {
             </a>
             .
           </p>
-          <a className="text-sm font-medium text-mint hover:underline" href={cvHref} target="_blank" rel="noreferrer">
+          <a className="text-sm font-medium text-mint hover:underline" href={cvHrefByView[view]} target="_blank" rel="noreferrer">
             Download my CV (PDF)
           </a>
         </div>

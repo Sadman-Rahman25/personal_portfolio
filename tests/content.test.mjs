@@ -50,8 +50,30 @@ test('journal paper links to ScienceDirect', () => {
   assert.match(publications[0].href, /^https:\/\/www\.sciencedirect\.com\//);
 });
 
-test('CV is linked and published', () => {
-  assert.equal(content.cvHref, '/Sadman_Rahman_CV.pdf');
+test('each view links its own CV', () => {
+  assert.equal(content.cvHrefByView.research, '/Sadman_Rahman_CV.pdf');
+  assert.equal(content.cvHrefByView.industry, '/Sadman_Rahman_CV_Industry.pdf');
+});
+
+test('industry experience bullets follow the industry CV order', () => {
+  const { research, industry } = content.experiences[0].contentsByView;
+  assert.match(industry[0], /RAG-based FAQ assistant/);
+  assert.match(industry[1], /LSP Tracker/);
+  assert.deepEqual([...research].sort(), [...industry].sort());
+});
+
+test('industry about text uses the CV profile statement', () => {
+  assert.match(content.aboutCopyByView.industry, /data analytics, generative AI, retrieval-augmented generation \(RAG\) and machine learning/);
+});
+
+test('each view has its own tech stack', () => {
+  assert.ok(content.techStackByView.research.length >= 4);
+  assert.ok(content.techStackByView.industry.some((g) => /Flask, MERN Stack/.test(g.items)));
+});
+
+test('research statement is present', () => {
+  assert.ok(content.researchStatement.paragraphs.length >= 2);
+  assert.ok(content.researchStatement.directions.length >= 2);
 });
 
 test('experience is the BRAC role, not template data', () => {
@@ -65,16 +87,19 @@ test('live LSP Tracker app is not linked', () => {
   assert.ok(!raw.includes('script.google.com'));
 });
 
-test('published CV exists and carries no referee contact details', async () => {
-  const { execFileSync } = await import('node:child_process');
-  const file = publicPath(content.cvHref);
-  assert.ok(existsSync(file), 'CV file missing');
-  const text = execFileSync('pdftotext', [file.pathname, '-']).toString();
-  assert.ok(!text.includes('jannatun@'), 'referee email present');
-  assert.ok(!text.includes('01711084402'), 'referee phone present');
-  assert.match(text, /References available on request/);
-  assert.match(text, /S\. M\. Sadman Rahman/);
-});
+for (const view of ['research', 'industry']) {
+  test(`published ${view} CV exists and carries no third-party contact details`, async () => {
+    const { execFileSync } = await import('node:child_process');
+    const file = publicPath(content.cvHrefByView[view]);
+    assert.ok(existsSync(file), 'CV file missing');
+    const text = execFileSync('pdftotext', [file.pathname, '-']).toString();
+    assert.ok(!text.includes('jannatun@'), 'referee email present');
+    assert.ok(!text.includes('01711084402'), 'referee phone present');
+    assert.ok(!text.includes('01580527850'), 'emergency contact present');
+    assert.match(text, /References available on request/);
+    assert.match(text, /S\. M\. Sadman Rahman/);
+  });
+}
 
 test('footer social icons are white so they show on the dark footer', () => {
   for (const s of content.mySocials) {

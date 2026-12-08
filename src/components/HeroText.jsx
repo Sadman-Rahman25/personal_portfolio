@@ -1,7 +1,7 @@
 import { FlipWords } from './FlipWord';
 import { motion } from 'motion/react';
 import ViewSwitch from './ViewSwitch';
-import { cvHref, heroCopyByView } from '../constants';
+import { cvHrefByView, heroCopyByView } from '../constants';
 import { useView } from '../view/ViewContext';
 
 const variants = {
@@ -9,7 +9,9 @@ const variants = {
   visible: { opacity: 1, x: 0 },
 };
 
-const Actions = ({ className }) => (
+const Actions = ({ className }) => {
+  const { view } = useView();
+  return (
   <motion.div
     className={`flex flex-wrap items-center gap-3 ${className}`}
     variants={variants}
@@ -19,7 +21,7 @@ const Actions = ({ className }) => (
   >
     <ViewSwitch />
     <a
-      href={cvHref}
+      href={cvHrefByView[view]}
       target="_blank"
       rel="noreferrer"
       className="inline-flex items-center gap-2 rounded-full bg-sand px-5 py-2 text-sm font-semibold text-primary shadow-lg transition-colors hover:bg-[#f3c57a] md:text-base"
@@ -27,7 +29,8 @@ const Actions = ({ className }) => (
       Download CV
     </a>
   </motion.div>
-);
+  );
+};
 
 const HeroText = () => {
   const { view } = useView();

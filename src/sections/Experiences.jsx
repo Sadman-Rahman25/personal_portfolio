@@ -1,7 +1,10 @@
 import { experiences } from '../constants';
 import { Particles } from '../components/Particles';
+import { useView } from '../view/ViewContext';
 
-const Experiences = () => (
+const Experiences = () => {
+  const { view } = useView();
+  return (
   <section
     id="experience"
     className="relative isolate overflow-hidden section-soft-edges c-space pt-20 pb-24 md:pt-24 scroll-mt-24"
@@ -18,7 +21,7 @@ const Experiences = () => (
             <h3 className="mt-1 text-2xl text-white">{item.title}</h3>
             <p className="mt-1 text-sm text-neutral-400 md:text-base">{item.job}</p>
             <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-2 text-sm leading-relaxed text-neutral-300 list-disc pl-5 md:grid-cols-2 md:text-base">
-              {item.contents.map((point) => (
+              {item.contentsByView[view].map((point) => (
                 <li key={point}>{point}</li>
               ))}
             </ul>
@@ -27,6 +30,7 @@ const Experiences = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default Experiences;

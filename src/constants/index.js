@@ -3,7 +3,10 @@
 
 const tag = (id, name, path) => (path ? { id, name, path } : { id, name });
 
-export const cvHref = "/Sadman_Rahman_CV.pdf";
+export const cvHrefByView = {
+  research: "/Sadman_Rahman_CV.pdf",
+  industry: "/Sadman_Rahman_CV_Industry.pdf",
+};
 
 export const projectData = [
   // ---------- LLMs, RAG & NLP ----------
@@ -141,10 +144,10 @@ export const projectData = [
     id: 3,
     title: "RCM Data Analysis – Closed Encounters",
     description:
-      "Healthcare revenue-cycle analysis of 239 missing closed encounters between the EHR and the database, tracing root causes through CPT code patterns.",
+      "Investigated 6,614 healthcare encounters and found a 3.6% missing-record gap (239 closed encounters) linked to revenue leakage.",
     subDescription: [
       "Matched records on a unique encounter key (patient, date, provider) to find encounters missing between the EHR and the database.",
-      "Found root causes such as invalid CPT codes, formatting inconsistencies and data mismatches that blocked imports.",
+      "Used CPT-code analysis to find the reconciliation issues behind the gap, such as invalid codes, formatting inconsistencies and data mismatches that blocked imports.",
       "Calculated missing rate, unique encounter counts and CPT distribution with Google Sheets functions.",
       "Designed a stakeholder dashboard on revenue leakage, reporting gaps and process improvements.",
     ],
@@ -318,6 +321,12 @@ export const projectGroups = [
   { id: "business-innovation", title: "Business & Innovation Pitches", projectIds: [10, 11, 12] },
 ];
 
+// Industry view leads with the four projects on the one-page industry CV, in its order.
+export const featuredByView = {
+  research: [],
+  industry: [3, 14, 13, 15],
+};
+
 export const groupOrderByView = {
   research: ["llm-rag-nlp", "computer-vision", "data-analytics", "systems-hardware", "business-innovation"],
   industry: ["llm-rag-nlp", "data-analytics", "computer-vision", "systems-hardware", "business-innovation"],
@@ -335,8 +344,8 @@ export const heroCopyByView = {
     trail: "CSE Graduate, BRAC University",
   },
   industry: {
-    lead: "Data & ML Engineer",
-    words: ["LLM & RAG Apps", "Data Analysis", "Automation", "Computer Vision"],
+    lead: "Computer Science Graduate",
+    words: ["Data Analytics", "Generative AI", "RAG Systems", "Machine Learning"],
     trail: "BRAC BRIDGE Programme",
   },
 };
@@ -345,7 +354,38 @@ export const aboutCopyByView = {
   research:
     "Computer Science and Engineering graduate from BRAC University (2026). My research is on natural language processing for Bengali, retrieval-augmented generation, and how fine-tuning methods change what language models forget. I co-authored a computer vision paper on cattle health monitoring in Computers and Electronics in Agriculture (2026), and I am now comparing catastrophic forgetting under SFT, DPO, GRPO and Evolution Strategies.",
   industry:
-    "Computer Science and Engineering graduate from BRAC University (2026), working in BRAC's BRIDGE Programme on automation and analytics for microinsurance. I build retrieval-augmented assistants for field staff, analyse operational data and automate manual work. My LLM and data projects include two with live demos.",
+    "Computer Science graduate (BRAC University, 2026) with experience in data analytics, generative AI, retrieval-augmented generation (RAG) and machine learning, skilled in building AI-powered applications and turning complex data into actionable insights. I currently work in BRAC's BRIDGE Programme on automation and analytics for microinsurance.",
+};
+
+export const techStackByView = {
+  research: [
+    { title: "Languages", items: "Python, SQL, C++, JavaScript" },
+    { title: "Machine Learning", items: "PyTorch, TensorFlow, Keras, Scikit-learn, Hugging Face Transformers" },
+    { title: "LLMs & Retrieval", items: "SFT, DPO, GRPO, RAG, GraphRAG, LlamaIndex, LangGraph, Qdrant, Neo4j, BM25" },
+    { title: "Data & Databases", items: "Pandas, SQL, MySQL, MongoDB, Power BI, Excel" },
+    { title: "Tools", items: "Git, Kaggle, Google Colab, LaTeX, Streamlit, Google Apps Script" },
+    { title: "Systems & Hardware", items: "OpenGL, LTspice, Quartus, Arduino" },
+  ],
+  industry: [
+    { title: "Programming", items: "Python, JavaScript, C++, Assembly, SQL" },
+    { title: "AI & ML", items: "PyTorch, TensorFlow, Keras, Scikit-learn, LlamaIndex, RAG, LLMs, NLP" },
+    { title: "Web & Databases", items: "Flask, MERN Stack, MySQL, MongoDB" },
+    { title: "Tools & Platforms", items: "Git, REST API, Power BI, Excel, Data Visualisation, Web Scraping" },
+  ],
+};
+
+export const researchStatement = {
+  paragraphs: [
+    "Many of the people I build for, such as farmers, livestock owners and the field officers who serve them, work in Bengali, a language that today's models handle far less well than English. My research asks how to make language and vision models reliable for them.",
+    "I started with applied computer vision. As a co-author of a paper in Computers and Electronics in Agriculture, I helped build an RGB-based system that grades cattle disease severity, identifies individual animals from several views and estimates body weight, validated on 215 cattle across 15 farms.",
+    "My current work is on language models. In an independent study, I compare how much general capability small models lose under SFT, DPO, GRPO and Evolution Strategies fine-tuning, including tests of their Bengali ability. At BRAC, I am building a retrieval-augmented assistant that answers field officers' questions from the organisation's operations manuals, which keeps me close to the practical problems: retrieving the right passage, grounding every answer in its source, and judging answers that people will act on.",
+  ],
+  directions: [
+    "Retrieval and grounding for low-resource languages, starting with Bengali",
+    "Fine-tuning methods that add new skills without erasing old ones",
+    "Vision and language tools that work in the field for farmers and frontline staff",
+  ],
+  closing: "I plan to bring this work back to Bangladesh, where these problems are part of everyday life.",
 };
 
 export const researchInterests = [
@@ -600,16 +640,30 @@ export const experiences = [
     title: "BRAC BRIDGE Programme",
     job: "Business Automation & Analytics Unit · Microinsurance, Microfinance Programme, BRAC, Dhaka",
     date: "Jul 2026 – Present",
-    contents: [
-      "Building a prototype RAG-based FAQ assistant that answers field officers' questions from BRAC's operations manuals.",
-      "Analyse livestock insurance operational data to identify opportunities to increase growth.",
-      "Contributed to client persona research, mapping client segments and setting the sample size for fieldwork.",
-      "Building a prototype of the LSP Tracker app to scope its features, feasibility and future possibilities.",
-      "Automated the manual generation of insurance forms and emails, reducing repetitive processing work.",
-      "Conducted Training of Trainers (ToT); monitored and troubleshot Muzzle App onboarding in 777 branches.",
-      "Prepare Business Requirement Documents (BRDs) for system integration with partner insurance companies.",
-      "Collaborating with the Krishok Bondhu app team to identify improvements and new opportunities.",
-    ],
+    contentsByView: {
+      // Order from the Academic CV
+      research: [
+        "Building a prototype RAG-based FAQ assistant that answers field officers' questions from BRAC's operations manuals.",
+        "Analyse livestock insurance operational data to identify opportunities to increase growth.",
+        "Contributed to client persona research, mapping client segments and setting the sample size for fieldwork.",
+        "Building a prototype of the LSP Tracker app to scope its features, feasibility and future possibilities.",
+        "Automated the manual generation of insurance forms and emails, reducing repetitive processing work.",
+        "Conducted Training of Trainers (ToT); monitored and troubleshot Muzzle App onboarding in 777 branches.",
+        "Prepare Business Requirement Documents (BRDs) for system integration with partner insurance companies.",
+        "Collaborating with the Krishok Bondhu app team to identify improvements and new opportunities.",
+      ],
+      // Order from the one-page industry CV
+      industry: [
+        "Building a prototype RAG-based FAQ assistant that answers field officers' questions from BRAC's operations manuals.",
+        "Building a prototype of the LSP Tracker app to scope its features, feasibility and future possibilities.",
+        "Automated the manual generation of insurance forms and emails, reducing repetitive processing work.",
+        "Analyse livestock insurance operational data to identify opportunities to increase growth.",
+        "Conducted Training of Trainers (ToT); monitored and troubleshot Muzzle App onboarding in 777 branches.",
+        "Prepare Business Requirement Documents (BRDs) for system integration with partner insurance companies.",
+        "Contributed to client persona research, mapping client segments and setting the sample size for fieldwork.",
+        "Collaborating with the Krishok Bondhu app team to identify improvements and new opportunities.",
+      ],
+    },
   },
 ];
 

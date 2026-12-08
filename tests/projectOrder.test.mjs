@@ -11,10 +11,21 @@ test('research view: LLM group first, curated order', () => {
   assert.equal(groups[1].id, 'computer-vision');
 });
 
-test('industry view: live demos lead, data analytics second', () => {
+test('industry view: featured projects follow the industry CV order', () => {
   const groups = orderedGroups('industry');
-  assert.deepEqual(ids(groups[0]), [14, 16, 13, 15]);
-  assert.equal(groups[1].id, 'data-analytics');
+  assert.equal(groups[0].id, 'featured');
+  assert.deepEqual(ids(groups[0]), [3, 14, 13, 15]);
+  assert.deepEqual(ids(groups[1]), [16]);
+});
+
+test('each view lists every project exactly once, with no empty groups', async () => {
+  const { projectData } = await import('../src/constants/index.js');
+  const all = projectData.map((p) => p.id).sort((a, b) => a - b);
+  for (const view of ['research', 'industry']) {
+    const groups = orderedGroups(view);
+    assert.ok(groups.every((g) => g.projects.length > 0), `${view} has an empty group`);
+    assert.deepEqual(groups.flatMap(ids).sort((a, b) => a - b), all);
+  }
 });
 
 test('project with no links renders no link', () => {

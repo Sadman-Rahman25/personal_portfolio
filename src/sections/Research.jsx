@@ -1,4 +1,4 @@
-import { publications, researchInterests, researchProjects } from '../constants';
+import { publications, researchInterests, researchProjects, researchStatement } from '../constants';
 import { Particles } from '../components/Particles';
 
 const Research = () => (
@@ -9,6 +9,32 @@ const Research = () => (
     <Particles className="absolute inset-0 z-0 opacity-70" quantity={120} ease={70} size={1} color={'#d9e7ff'} refresh />
     <div className="relative z-10">
       <h2 className="text-heading">Research &amp; Publications</h2>
+
+      <div className="mt-8 grid grid-cols-1 gap-6 rounded-2xl border border-white/10 bg-midnight/60 p-5 backdrop-blur-sm md:p-7 lg:grid-cols-5">
+        <div className="lg:col-span-3">
+          <h3 className="text-xl font-semibold text-[#f3c57a] md:text-2xl">Research statement</h3>
+          <div className="mt-4 space-y-4 leading-relaxed text-neutral-300 md:text-lg">
+            {researchStatement.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+        <div className="lg:col-span-2 lg:border-l lg:border-white/10 lg:pl-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-mint">What I want to work on next</p>
+          <ol className="mt-4 space-y-3">
+            {researchStatement.directions.map((direction, index) => (
+              <li key={direction} className="flex gap-3 text-neutral-200">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-mint/15 text-sm font-semibold text-mint">
+                  {index + 1}
+                </span>
+                <span className="leading-snug">{direction}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-5 text-sm leading-relaxed text-neutral-400 md:text-base">{researchStatement.closing}</p>
+        </div>
+      </div>
+
       <div className="flex flex-wrap gap-2 mt-6">
         {researchInterests.map((interest) => (
           <span key={interest} className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-neutral-200 md:text-sm">

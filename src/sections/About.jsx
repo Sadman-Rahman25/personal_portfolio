@@ -3,38 +3,13 @@ import Card from '../components/Card';
 import { Globe } from '../components/globe';
 import { Frameworks } from '../components/Frameworks';
 import { Particles } from '../components/Particles';
-import { aboutCopyByView } from '../constants';
+import { aboutCopyByView, techStackByView } from '../constants';
 import { useView } from '../view/ViewContext';
 const About = () => {
     const { view } = useView();
     const grid2Container= useRef();
     const grid5Container = useRef();
-    const techStackGroups = [
-        {
-            title: 'Languages',
-            items: 'Python, SQL, C++, JavaScript',
-        },
-        {
-            title: 'Machine Learning',
-            items: 'PyTorch, TensorFlow, Keras, Scikit-learn, Hugging Face Transformers',
-        },
-        {
-            title: 'LLMs & Retrieval',
-            items: 'SFT, DPO, GRPO, RAG, GraphRAG, LlamaIndex, LangGraph, Qdrant, Neo4j, BM25',
-        },
-        {
-            title: 'Data & Databases',
-            items: 'Pandas, SQL, MySQL, MongoDB, Power BI, Excel',
-        },
-        {
-            title: 'Tools',
-            items: 'Git, Kaggle, Google Colab, LaTeX, Streamlit, Google Apps Script',
-        },
-        {
-            title: 'Systems & Hardware',
-            items: 'OpenGL, LTspice, Quartus, Arduino',
-        },
-    ];
+    const techStackGroups = techStackByView[view];
     const interests = [
         'NLP for Bengali',
         'RAG & LLMs',

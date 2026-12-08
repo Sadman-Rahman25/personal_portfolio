@@ -1,16 +1,21 @@
-import { groupOrderByView, projectData, projectGroups } from '../constants/index.js';
+import { featuredByView, groupOrderByView, projectData, projectGroups } from '../constants/index.js';
 
 const byId = new Map(projectData.map((p) => [p.id, p]));
 const groupById = new Map(projectGroups.map((g) => [g.id, g]));
 
-// Groups in the view's order. In industry view, projects with a live demo come first (stable).
+// Groups in the view's order. A view with featured projects gets a "Featured Projects" group
+// first; those projects are then left out of their usual groups, and empty groups are dropped.
 export function orderedGroups(view) {
-  return groupOrderByView[view].map((groupId) => {
+  const featured = featuredByView[view] ?? [];
+  const groups = groupOrderByView[view].map((groupId) => {
     const group = groupById.get(groupId);
-    const projects = group.projectIds.map((id) => byId.get(id));
-    if (view === 'industry') projects.sort((a, b) => Number(Boolean(b.liveHref)) - Number(Boolean(a.liveHref)));
+    const projects = group.projectIds.filter((id) => !featured.includes(id)).map((id) => byId.get(id));
     return { id: group.id, title: group.title, projects };
   });
+  const lead = featured.length
+    ? [{ id: 'featured', title: 'Featured Projects', projects: featured.map((id) => byId.get(id)) }]
+    : [];
+  return [...lead, ...groups].filter((g) => g.projects.length > 0);
 }
 
 export function projectLinks({ href, liveHref }) {
