@@ -64,3 +64,14 @@ test('live LSP Tracker app is not linked', () => {
   const raw = readFileSync(new URL('../src/constants/index.js', import.meta.url), 'utf8');
   assert.ok(!raw.includes('script.google.com'));
 });
+
+test('published CV exists and carries no referee contact details', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const file = publicPath(content.cvHref);
+  assert.ok(existsSync(file), 'CV file missing');
+  const text = execFileSync('pdftotext', [file.pathname, '-']).toString();
+  assert.ok(!text.includes('jannatun@'), 'referee email present');
+  assert.ok(!text.includes('01711084402'), 'referee phone present');
+  assert.match(text, /References available on request/);
+  assert.match(text, /S\. M\. Sadman Rahman/);
+});
