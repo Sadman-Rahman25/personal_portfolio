@@ -107,3 +107,22 @@ test('footer social icons are white so they show on the dark footer', () => {
     assert.match(svg, /fill="(white|#fff|#ffffff)"/i, `${s.name} icon is not white`);
   }
 });
+
+test('research statement no longer states plans to return to Bangladesh', () => {
+  const text = JSON.stringify(content.researchStatement);
+  assert.ok(!/bring this work back/i.test(text));
+  assert.ok(!('closing' in content.researchStatement));
+});
+
+test('index.html carries link-preview tags with an existing absolute image', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const meta = (attr, key) => html.match(new RegExp(`<meta[^>]*${attr}="${key}"[^>]*content="([^"]+)"`))?.[1];
+  assert.ok(meta('name', 'description')?.length > 50, 'meta description');
+  assert.equal(meta('property', 'og:title'), 'S.M. Sadman Rahman');
+  assert.ok(meta('property', 'og:description')?.length > 50, 'og:description');
+  assert.equal(meta('property', 'og:url'), 'https://personalportfolio-rho-gules.vercel.app/');
+  const image = meta('property', 'og:image');
+  assert.match(image, /^https:\/\/personalportfolio-rho-gules\.vercel\.app\/og-image\.jpg$/);
+  assert.ok(existsSync(publicPath('/og-image.jpg')), 'og image file missing');
+  assert.equal(meta('name', 'twitter:card'), 'summary_large_image');
+});

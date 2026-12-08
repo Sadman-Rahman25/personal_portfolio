@@ -31,7 +31,6 @@ const Research = () => (
               </li>
             ))}
           </ol>
-          <p className="mt-5 text-sm leading-relaxed text-neutral-400 md:text-base">{researchStatement.closing}</p>
         </div>
       </div>
 

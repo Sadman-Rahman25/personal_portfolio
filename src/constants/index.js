@@ -385,7 +385,6 @@ export const researchStatement = {
     "Fine-tuning methods that add new skills without erasing old ones",
     "Vision and language tools that work in the field for farmers and frontline staff",
   ],
-  closing: "I plan to bring this work back to Bangladesh, where these problems are part of everyday life.",
 };
 
 export const researchInterests = [
