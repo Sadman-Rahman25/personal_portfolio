@@ -374,16 +374,21 @@ export const techStackByView = {
   ],
 };
 
-export const researchStatement = {
+export const personalStatement = {
   paragraphs: [
-    "Many of the people I build for, such as farmers, livestock owners and the field officers who serve them, work in Bengali, a language that today's models handle far less well than English. My research asks how to make language and vision models reliable for them.",
-    "I started with applied computer vision. As a co-author of a paper in Computers and Electronics in Agriculture, I helped build an RGB-based system that grades cattle disease severity, identifies individual animals from several views and estimates body weight, validated on 215 cattle across 15 farms.",
-    "My current work is on language models. In an independent study, I compare how much general capability small models lose under SFT, DPO, GRPO and Evolution Strategies fine-tuning, including tests of their Bengali ability. At BRAC, I am building a retrieval-augmented assistant that answers field officers' questions from the organisation's operations manuals, which keeps me close to the practical problems: retrieving the right passage, grounding every answer in its source, and judging answers that people will act on.",
+    "My undergraduate thesis started with photographs of cows. With my co-authors, I built a computer vision system that recognises cattle diseases and grades their severity, identifies individual animals from several views and estimates body weight. We tested it on 215 cattle from 15 farms, and the work became a paper in Computers and Electronics in Agriculture. Training CNNs on that data taught me how much a model's results depend on the data it sees and on how you measure it.",
+    "Classification gives one answer for a whole image. I wanted to know what the model was paying attention to, so I moved to segmentation. I built and compared U-Net and Attention U-Net, where the model must label every pixel and attention gates learn which regions matter. It was my first close look at attention: a model learning, by itself, what to focus on.",
+    "That question followed me from images to text. A language model answering a question faces the same problem: out of everything it could read, which passages matter? Retrieval-augmented generation (RAG) answers it by fetching evidence first and answering from it. I built a GraphRAG system over 3,500 scientific papers that raised Recall@10 from 0.601 to 0.732 compared with vector-only retrieval, and a hybrid RAG system that answers questions about SEC 10-K filings with citations.",
+    "Then the stakes became real. At BRAC, I am building an assistant that answers field officers' questions from the organisation's Bengali operations manuals. In one round of testing, it cited the right manual only once in seventeen answers. It looked like a retrieval failure. It wasn't: the test pointed to a manual ID that did not exist. Once that was fixed, the same system scored twelve out of twelve. Bengali has its own traps too. Some letters can be stored in two Unicode forms that look identical on screen, so text has to be normalised before a search will match it reliably.",
+    "Retrieval brings knowledge in from outside a model; fine-tuning writes it into the model. In an independent study, I am measuring how much small language models forget under SFT, DPO, GRPO and Evolution Strategies fine-tuning, including whether they keep their Bengali.",
+    "At each step I have asked the same question on a larger scale. In graduate study, I want to pursue it for low-resource languages like Bengali, where getting retrieval, grounding and evaluation right matters most to the people who rely on these systems.",
   ],
+  closing:
+    "Cows, pixels, paragraphs. The question is still the same: what should the model pay attention to, and can I trust what it finds?",
   directions: [
     "Retrieval and grounding for low-resource languages, starting with Bengali",
-    "Fine-tuning methods that add new skills without erasing old ones",
-    "Vision and language tools that work in the field for farmers and frontline staff",
+    "Evaluating RAG systems reliably: retrieval, grounding and citations",
+    "Adding knowledge to language models without erasing what they already know",
   ],
 };
 

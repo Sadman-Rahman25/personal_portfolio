@@ -1,4 +1,4 @@
-import { publications, researchInterests, researchProjects, researchStatement } from '../constants';
+import { publications, researchInterests, researchProjects, personalStatement } from '../constants';
 import { Particles } from '../components/Particles';
 
 const Research = () => (
@@ -12,17 +12,18 @@ const Research = () => (
 
       <div className="mt-8 grid grid-cols-1 gap-6 rounded-2xl border border-white/10 bg-midnight/60 p-5 backdrop-blur-sm md:p-7 lg:grid-cols-5">
         <div className="lg:col-span-3">
-          <h3 className="text-xl font-semibold text-[#f3c57a] md:text-2xl">Research statement</h3>
+          <h3 className="text-xl font-semibold text-[#f3c57a] md:text-2xl">Personal statement</h3>
           <div className="mt-4 space-y-4 leading-relaxed text-neutral-300 md:text-lg">
-            {researchStatement.paragraphs.map((paragraph) => (
+            {personalStatement.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            <p className="border-l-2 border-mint pl-4 font-medium italic text-white">{personalStatement.closing}</p>
           </div>
         </div>
         <div className="lg:col-span-2 lg:border-l lg:border-white/10 lg:pl-6">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-mint">What I want to work on next</p>
           <ol className="mt-4 space-y-3">
-            {researchStatement.directions.map((direction, index) => (
+            {personalStatement.directions.map((direction, index) => (
               <li key={direction} className="flex gap-3 text-neutral-200">
                 <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-mint/15 text-sm font-semibold text-mint">
                   {index + 1}

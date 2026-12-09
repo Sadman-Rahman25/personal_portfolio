@@ -71,11 +71,27 @@ test('each view has its own tech stack', () => {
   assert.ok(content.techStackByView.industry.some((g) => /Flask, MERN Stack/.test(g.items)));
 });
 
-test('research statement is present', () => {
-  assert.ok(content.researchStatement.paragraphs.length >= 2);
-  assert.ok(content.researchStatement.directions.length >= 2);
+test('personal statement tells the thesis → U-Net → RAG journey and ends on the attention question', () => {
+  const { paragraphs, directions, closing } = content.personalStatement;
+  const text = paragraphs.join(' ');
+  assert.match(paragraphs[0], /^My undergraduate thesis started with photographs of cows\./);
+  assert.match(text, /what the model was paying attention to/);
+  assert.match(text, /Attention U-Net/);
+  assert.match(text, /one out of|only once in seventeen/i);
+  assert.equal(closing, 'Cows, pixels, paragraphs. The question is still the same: what should the model pay attention to, and can I trust what it finds?');
+  assert.deepEqual(directions, [
+    'Retrieval and grounding for low-resource languages, starting with Bengali',
+    'Evaluating RAG systems reliably: retrieval, grounding and citations',
+    'Adding knowledge to language models without erasing what they already know',
+  ]);
+  assert.equal(content.researchStatement, undefined);
 });
 
+test('Research section heading says Personal statement', () => {
+  const jsx = readFileSync(new URL('../src/sections/Research.jsx', import.meta.url), 'utf8');
+  assert.match(jsx, />Personal statement</);
+  assert.ok(!jsx.includes('Research statement'));
+});
 test('experience is the BRAC role, not template data', () => {
   assert.match(content.experiences[0].title, /BRAC BRIDGE/);
   const raw = JSON.stringify(content.experiences);
@@ -108,12 +124,9 @@ test('footer social icons are white so they show on the dark footer', () => {
   }
 });
 
-test('research statement no longer states plans to return to Bangladesh', () => {
-  const text = JSON.stringify(content.researchStatement);
-  assert.ok(!/bring this work back/i.test(text));
-  assert.ok(!('closing' in content.researchStatement));
+test('personal statement does not state plans to return to Bangladesh', () => {
+  assert.ok(!/bring this work back/i.test(JSON.stringify(content.personalStatement)));
 });
-
 test('index.html carries link-preview tags with an existing absolute image', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const meta = (attr, key) => html.match(new RegExp(`<meta[^>]*${attr}="${key}"[^>]*content="([^"]+)"`))?.[1];
